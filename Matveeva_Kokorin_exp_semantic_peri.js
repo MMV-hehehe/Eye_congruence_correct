@@ -61,12 +61,12 @@ psychoJS.scheduleCondition(function() { return (psychoJS.gui.dialogComponent.but
 // flowScheduler gets run if the participants presses OK
 flowScheduler.add(updateInfo); // add timeStamp
 flowScheduler.add(experimentInit);
-flowScheduler.add(train_instrRoutineBegin());
-flowScheduler.add(train_instrRoutineEachFrame());
-flowScheduler.add(train_instrRoutineEnd());
 flowScheduler.add(beginRoutineBegin());
 flowScheduler.add(beginRoutineEachFrame());
 flowScheduler.add(beginRoutineEnd());
+flowScheduler.add(train_instrRoutineBegin());
+flowScheduler.add(train_instrRoutineEachFrame());
+flowScheduler.add(train_instrRoutineEnd());
 const calibration_trialsLoopScheduler = new Scheduler(psychoJS);
 flowScheduler.add(calibration_trialsLoopBegin(calibration_trialsLoopScheduler));
 flowScheduler.add(calibration_trialsLoopScheduler);
@@ -181,12 +181,12 @@ async function updateInfo() {
 }
 
 
-var train_instrClock;
-var text_instr;
-var key_resp_train_instr;
 var beginClock;
 var text_instuction;
 var key_resp_instr_finish;
+var train_instrClock;
+var text_instr;
+var key_resp_train_instr;
 var train_calibration_trialClock;
 var calibration_square;
 var mouse3;
@@ -238,22 +238,6 @@ var key_resp_final;
 var globalClock;
 var routineTimer;
 async function experimentInit() {
-  // Initialize components for Routine "train_instr"
-  train_instrClock = new util.Clock();
-  text_instr = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'text_instr',
-    text: 'Сейчас мы проведем калибровку во время и после которой старайтесь не двигать головой, ногами, не касаться руками лица. Между пробами у вас будет возможность поменять положение тела\n\nПостарайтесь зафиксировать положение головы, чтобы она вмещалась в фигуру, пока она не станет зеленой. На следующем этапе эксперимента камера пропадет, если она появилась, значит вам нужно поправить положение головы. \nВ разных частях экрана будет появляться квадрат, вам необходимо кликать по кним мышью\n\nЕсли готовы начать, нажмите пробел',
-    font: 'Arial',
-    units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
-    languageStyle: 'LTR',
-    color: new util.Color('white'),  opacity: undefined,
-    depth: 0.0 
-  });
-  
-  key_resp_train_instr = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
-  
   // Initialize components for Routine "begin"
   beginClock = new util.Clock();
   // Download the webgazer library and re-download seedrandom.js (since webgazer
@@ -293,7 +277,7 @@ async function experimentInit() {
   text_instuction = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_instuction',
-    text: 'В этом эксперименте Вам предстоит прочитать несколько коротких отрывков текста и ответить на вопросы по ним. После появления отрывка текста на экране Вам будет дано 1,5 минуты, чтобы ознакомиться с ним. \n\nВнимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем Вам необходимо будет ответить на пять вопросов по тексту. Если Вы не помните ответа на вопрос или время закончилось до того, как Вы дочитали отрывок, отмечайте наиболее вероятным вариантом. Эксперимент будет состоять из 16 проб, в каждой из которых будет отрывок текста и вопросы к нему.\n\nВо время эксперимента будет происходить фиксация направления взгляда, пожалуйста, постарайтесь не двигаться во время проб (движения головой, касания руками лица, покачивание ног, зевание). Между пробами у Вас будет возможность сделать короткий перерыв, если необходимо, а перед чтением каждого отрывка будет проводиться короткая калибровка.\n\nЭксперимент займет приблизительно 20 минут. Вы можете прекратить участие в любой момент без объяснения и любых негативных последствий. \n\nПеред началом основного эксперимента мы проведем одну тренировочную пробу.\n\nЕсли готовы продоолжить нажмите пробел\n',
+    text: 'В этом эксперименте Вам предстоит прочитать несколько коротких отрывков текста и ответить на вопросы по ним. После появления отрывка текста на экране Вам будет дано 1,5 минуты, чтобы ознакомиться с ним. \n\nВнимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем Вам необходимо будет ответить на пять вопросов по тексту. Если Вы не помните ответа на вопрос или время закончилось до того, как Вы дочитали отрывок, отмечайте наиболее вероятным вариантом. Эксперимент будет состоять из 16 проб, в каждой из которых будет отрывок текста и вопросы к нему.\n\nВо время эксперимента будет происходить фиксация направления взгляда, пожалуйста, постарайтесь не двигаться во время проб (движения головой, касания руками лица, покачивание ног, зевание). \n\nЭксперимент займет приблизительно 20 минут. Вы можете прекратить участие в любой момент без объяснения и любых негативных последствий. \n\nПеред началом основного эксперимента мы проведем одну тренировочную пробу.\n\nЕсли готовы продоолжить нажмите пробел\n',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
@@ -303,6 +287,22 @@ async function experimentInit() {
   });
   
   key_resp_instr_finish = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
+  
+  // Initialize components for Routine "train_instr"
+  train_instrClock = new util.Clock();
+  text_instr = new visual.TextStim({
+    win: psychoJS.window,
+    name: 'text_instr',
+    text: 'Сейчас мы проведем калибровку во время и после которой старайтесь не двигать головой, ногами, не касаться руками лица\n\nПостарайтесь зафиксировать положение головы, чтобы она вмещалась в квадрат, пока он не загорится зеленым. На следующем этапе эксперимента камера пропадет, если она появилась, значит вам нужно поправить положение головы. \nВ разных частях экрана будет появляться белый квадрат, вам необходимо кликать по нему мышью\n\nЕсли готовы начать, нажмите пробел',
+    font: 'Arial',
+    units: undefined, 
+    pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
+    languageStyle: 'LTR',
+    color: new util.Color('white'),  opacity: undefined,
+    depth: 0.0 
+  });
+  
+  key_resp_train_instr = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
   
   // Initialize components for Routine "train_calibration_trial"
   train_calibration_trialClock = new util.Clock();
@@ -331,7 +331,7 @@ async function experimentInit() {
   validation_traintext = new visual.TextStim({
     win: psychoJS.window,
     name: 'validation_traintext',
-    text: 'На экране будут появляться демять точек. \nВам необходимо будет просто смотреть на центр каждой из них, пока она не пропадет.\nНа этом этапе не нужно будет никуда нажимать, старайтесь не двигать головой.\n\nЧтобы начать, нажмите пробел\n',
+    text: 'На экране будут появляться девять точек. \nВам необходимо будет просто смотреть на центр каждой из них, пока она не пропадет.\nНа этом этапе не нужно будет никуда нажимать, старайтесь не двигать головой.\n\nЧтобы начать, нажмите пробел\n',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.05,  wrapWidth: undefined, ori: 0.0,
@@ -365,7 +365,7 @@ async function experimentInit() {
   text_train_inst_main = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_train_inst_main',
-    text: 'Сейчас мы проведем одну тренировочную пробу\n\nВам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. \nВнимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем необходимо будет ответить на пять вопросов по тексту, нажав на клавиатуре выбранную цифру ответа.\n\nПожалуйста, постарайтесь не двигаться во время чтения текста (движения головой, касания руками лица, покачивание ног, зевание)\n\nПосле тренировки до начала основного эксперимента у вас будет возможность задать вопросы экспериментатору\n\nЕсли готовы продоолжить нажмите пробел\n',
+    text: 'Сейчас мы проведем одну тренировочную пробу\n\nВам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. \nВнимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем необходимо будет ответить на пять вопросов по тексту, нажав на клавиатуре выбранную цифру ответа.\n\nПожалуйста, постарайтесь не двигаться во время чтения текста (движения головой, касания руками лица, покачивание ног, зевание)\n\nПосле тренировки до начала основного эксперимента у вас будет возможность поменять положение тела и задать вопросы экспериментатору\n\nЕсли готовы продоолжить нажмите пробел\n',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
@@ -426,7 +426,7 @@ async function experimentInit() {
   text_instr_main = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_instr_main',
-    text: 'Вы приступаете к основному этапу эксперимента\n\nСейчас у вас есть возможность задать вопросы по эксперименту\n\nПосле этого мы проведем калибровку, в которой вам необходимо будет следить глазами за точкой на экране. После калибровки во время чтения отрывков текста старайтесь не двигать головой. Калибровка будет повторяться перед началом каждого отрывка для чтения.\n\nВам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. \nВнимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования.\nПосле чтения отрывка текста вам необходимо будет ответить на вопросы по нему, выбрав на клавиатуре нужную цифру ответа.\nВсего будет 16 проб.\n\nЕсли готовы начать основной этап - нажмите пробел',
+    text: 'Вы приступаете к основному этапу эксперимента\n\nСейчас у вас есть возможность задать вопросы по эксперименту\n\nПосле этого мы проведем калибровку, в которой вам необходимо будет следить глазами за точкой на экране. После калибровки во время чтения отрывков текста старайтесь не двигать головой. \n\nВам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. \nВнимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования.\nПосле чтения отрывка текста вам необходимо будет ответить на вопросы по нему, выбрав на клавиатуре нужную цифру ответа.\nВсего будет 16 проб.\n\nЕсли готовы начать основной этап - нажмите пробел',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.03,  wrapWidth: undefined, ori: 0.0,
@@ -442,7 +442,7 @@ async function experimentInit() {
   text_preinstr = new visual.TextStim({
     win: psychoJS.window,
     name: 'text_preinstr',
-    text: 'Если необходимо, можете коротко отдохнуть, поменять положение головы\n\nЕсли готовы приступить к калибровке, нажмите пробел',
+    text: 'Если необходимо, можете коротко отдохнуть, однако старайтесь не менять положение головы',
     font: 'Arial',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.05,  wrapWidth: undefined, ori: 0.0,
@@ -604,6 +604,156 @@ var t;
 var frameN;
 var continueRoutine;
 var routineForceEnded;
+var beginMaxDurationReached;
+var _key_resp_instr_finish_allKeys;
+var beginMaxDuration;
+var beginComponents;
+function beginRoutineBegin(snapshot) {
+  return async function () {
+    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
+    
+    //--- Prepare to start Routine 'begin' ---
+    t = 0;
+    frameN = -1;
+    continueRoutine = true; // until we're told otherwise
+    // keep track of whether this Routine was forcibly ended
+    routineForceEnded = false;
+    beginClock.reset();
+    routineTimer.reset();
+    beginMaxDurationReached = false;
+    // update component parameters for each repeat
+    key_resp_instr_finish.keys = undefined;
+    key_resp_instr_finish.rt = undefined;
+    _key_resp_instr_finish_allKeys = [];
+    psychoJS.experiment.addData('begin.started', globalClock.getTime());
+    beginMaxDuration = null
+    // keep track of which components have finished
+    beginComponents = [];
+    beginComponents.push(text_instuction);
+    beginComponents.push(key_resp_instr_finish);
+    
+    for (const thisComponent of beginComponents)
+      if ('status' in thisComponent)
+        thisComponent.status = PsychoJS.Status.NOT_STARTED;
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
+function beginRoutineEachFrame() {
+  return async function () {
+    //--- Loop for each frame of Routine 'begin' ---
+    // get current time
+    t = beginClock.getTime();
+    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
+    // update/draw components on each frame
+    // Continue once the webgazer global is available
+    continueRoutine = !window.hasOwnProperty('webgazer');
+    
+    // *text_instuction* updates
+    if (t >= 0.0 && text_instuction.status === PsychoJS.Status.NOT_STARTED) {
+      // keep track of start time/frame for later
+      text_instuction.tStart = t;  // (not accounting for frame time here)
+      text_instuction.frameNStart = frameN;  // exact frame index
+      
+      text_instuction.setAutoDraw(true);
+    }
+    
+    
+    // if text_instuction is active this frame...
+    if (text_instuction.status === PsychoJS.Status.STARTED) {
+    }
+    
+    
+    // *key_resp_instr_finish* updates
+    if (t >= 0.0 && key_resp_instr_finish.status === PsychoJS.Status.NOT_STARTED) {
+      // keep track of start time/frame for later
+      key_resp_instr_finish.tStart = t;  // (not accounting for frame time here)
+      key_resp_instr_finish.frameNStart = frameN;  // exact frame index
+      
+      // keyboard checking is just starting
+      psychoJS.window.callOnFlip(function() { key_resp_instr_finish.clock.reset(); });  // t=0 on next screen flip
+      psychoJS.window.callOnFlip(function() { key_resp_instr_finish.start(); }); // start on screen flip
+      psychoJS.window.callOnFlip(function() { key_resp_instr_finish.clearEvents(); });
+    }
+    
+    // if key_resp_instr_finish is active this frame...
+    if (key_resp_instr_finish.status === PsychoJS.Status.STARTED) {
+      let theseKeys = key_resp_instr_finish.getKeys({
+        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
+        waitRelease: false
+      });
+      _key_resp_instr_finish_allKeys = _key_resp_instr_finish_allKeys.concat(theseKeys);
+      if (_key_resp_instr_finish_allKeys.length > 0) {
+        key_resp_instr_finish.keys = _key_resp_instr_finish_allKeys[_key_resp_instr_finish_allKeys.length - 1].name;  // just the last key pressed
+        key_resp_instr_finish.rt = _key_resp_instr_finish_allKeys[_key_resp_instr_finish_allKeys.length - 1].rt;
+        key_resp_instr_finish.duration = _key_resp_instr_finish_allKeys[_key_resp_instr_finish_allKeys.length - 1].duration;
+        // a response ends the routine
+        continueRoutine = false;
+      }
+    }
+    
+    // check for quit (typically the Esc key)
+    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
+      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
+    }
+    
+    // check if the Routine should terminate
+    if (!continueRoutine) {  // a component has requested a forced-end of Routine
+      routineForceEnded = true;
+      return Scheduler.Event.NEXT;
+    }
+    
+    continueRoutine = false;  // reverts to True if at least one component still running
+    for (const thisComponent of beginComponents)
+      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
+        continueRoutine = true;
+        break;
+      }
+    
+    // refresh the screen if continuing
+    if (continueRoutine) {
+      return Scheduler.Event.FLIP_REPEAT;
+    } else {
+      return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+
+function beginRoutineEnd(snapshot) {
+  return async function () {
+    //--- Ending Routine 'begin' ---
+    for (const thisComponent of beginComponents) {
+      if (typeof thisComponent.setAutoDraw === 'function') {
+        thisComponent.setAutoDraw(false);
+      }
+    }
+    psychoJS.experiment.addData('begin.stopped', globalClock.getTime());
+    // update the trial handler
+    if (currentLoop instanceof MultiStairHandler) {
+      currentLoop.addResponse(key_resp_instr_finish.corr, level);
+    }
+    psychoJS.experiment.addData('key_resp_instr_finish.keys', key_resp_instr_finish.keys);
+    if (typeof key_resp_instr_finish.keys !== 'undefined') {  // we had a response
+        psychoJS.experiment.addData('key_resp_instr_finish.rt', key_resp_instr_finish.rt);
+        psychoJS.experiment.addData('key_resp_instr_finish.duration', key_resp_instr_finish.duration);
+        routineTimer.reset();
+        }
+    
+    key_resp_instr_finish.stop();
+    // the Routine "begin" was not non-slip safe, so reset the non-slip timer
+    routineTimer.reset();
+    
+    // Routines running outside a loop should always advance the datafile row
+    if (currentLoop === psychoJS.experiment) {
+      psychoJS.experiment.nextEntry(snapshot);
+    }
+    return Scheduler.Event.NEXT;
+  }
+}
+
+
 var train_instrMaxDurationReached;
 var _key_resp_train_instr_allKeys;
 var train_instrMaxDuration;
@@ -770,156 +920,6 @@ function train_instrRoutineEnd(snapshot) {
     
     key_resp_train_instr.stop();
     // the Routine "train_instr" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset();
-    
-    // Routines running outside a loop should always advance the datafile row
-    if (currentLoop === psychoJS.experiment) {
-      psychoJS.experiment.nextEntry(snapshot);
-    }
-    return Scheduler.Event.NEXT;
-  }
-}
-
-
-var beginMaxDurationReached;
-var _key_resp_instr_finish_allKeys;
-var beginMaxDuration;
-var beginComponents;
-function beginRoutineBegin(snapshot) {
-  return async function () {
-    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
-    
-    //--- Prepare to start Routine 'begin' ---
-    t = 0;
-    frameN = -1;
-    continueRoutine = true; // until we're told otherwise
-    // keep track of whether this Routine was forcibly ended
-    routineForceEnded = false;
-    beginClock.reset();
-    routineTimer.reset();
-    beginMaxDurationReached = false;
-    // update component parameters for each repeat
-    key_resp_instr_finish.keys = undefined;
-    key_resp_instr_finish.rt = undefined;
-    _key_resp_instr_finish_allKeys = [];
-    psychoJS.experiment.addData('begin.started', globalClock.getTime());
-    beginMaxDuration = null
-    // keep track of which components have finished
-    beginComponents = [];
-    beginComponents.push(text_instuction);
-    beginComponents.push(key_resp_instr_finish);
-    
-    for (const thisComponent of beginComponents)
-      if ('status' in thisComponent)
-        thisComponent.status = PsychoJS.Status.NOT_STARTED;
-    return Scheduler.Event.NEXT;
-  }
-}
-
-
-function beginRoutineEachFrame() {
-  return async function () {
-    //--- Loop for each frame of Routine 'begin' ---
-    // get current time
-    t = beginClock.getTime();
-    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
-    // update/draw components on each frame
-    // Continue once the webgazer global is available
-    continueRoutine = !window.hasOwnProperty('webgazer');
-    
-    // *text_instuction* updates
-    if (t >= 0.0 && text_instuction.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      text_instuction.tStart = t;  // (not accounting for frame time here)
-      text_instuction.frameNStart = frameN;  // exact frame index
-      
-      text_instuction.setAutoDraw(true);
-    }
-    
-    
-    // if text_instuction is active this frame...
-    if (text_instuction.status === PsychoJS.Status.STARTED) {
-    }
-    
-    
-    // *key_resp_instr_finish* updates
-    if (t >= 0.0 && key_resp_instr_finish.status === PsychoJS.Status.NOT_STARTED) {
-      // keep track of start time/frame for later
-      key_resp_instr_finish.tStart = t;  // (not accounting for frame time here)
-      key_resp_instr_finish.frameNStart = frameN;  // exact frame index
-      
-      // keyboard checking is just starting
-      psychoJS.window.callOnFlip(function() { key_resp_instr_finish.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { key_resp_instr_finish.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { key_resp_instr_finish.clearEvents(); });
-    }
-    
-    // if key_resp_instr_finish is active this frame...
-    if (key_resp_instr_finish.status === PsychoJS.Status.STARTED) {
-      let theseKeys = key_resp_instr_finish.getKeys({
-        keyList: typeof 'space' === 'string' ? ['space'] : 'space', 
-        waitRelease: false
-      });
-      _key_resp_instr_finish_allKeys = _key_resp_instr_finish_allKeys.concat(theseKeys);
-      if (_key_resp_instr_finish_allKeys.length > 0) {
-        key_resp_instr_finish.keys = _key_resp_instr_finish_allKeys[_key_resp_instr_finish_allKeys.length - 1].name;  // just the last key pressed
-        key_resp_instr_finish.rt = _key_resp_instr_finish_allKeys[_key_resp_instr_finish_allKeys.length - 1].rt;
-        key_resp_instr_finish.duration = _key_resp_instr_finish_allKeys[_key_resp_instr_finish_allKeys.length - 1].duration;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    
-    // check for quit (typically the Esc key)
-    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
-      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
-    }
-    
-    // check if the Routine should terminate
-    if (!continueRoutine) {  // a component has requested a forced-end of Routine
-      routineForceEnded = true;
-      return Scheduler.Event.NEXT;
-    }
-    
-    continueRoutine = false;  // reverts to True if at least one component still running
-    for (const thisComponent of beginComponents)
-      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
-        continueRoutine = true;
-        break;
-      }
-    
-    // refresh the screen if continuing
-    if (continueRoutine) {
-      return Scheduler.Event.FLIP_REPEAT;
-    } else {
-      return Scheduler.Event.NEXT;
-    }
-  };
-}
-
-
-function beginRoutineEnd(snapshot) {
-  return async function () {
-    //--- Ending Routine 'begin' ---
-    for (const thisComponent of beginComponents) {
-      if (typeof thisComponent.setAutoDraw === 'function') {
-        thisComponent.setAutoDraw(false);
-      }
-    }
-    psychoJS.experiment.addData('begin.stopped', globalClock.getTime());
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(key_resp_instr_finish.corr, level);
-    }
-    psychoJS.experiment.addData('key_resp_instr_finish.keys', key_resp_instr_finish.keys);
-    if (typeof key_resp_instr_finish.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('key_resp_instr_finish.rt', key_resp_instr_finish.rt);
-        psychoJS.experiment.addData('key_resp_instr_finish.duration', key_resp_instr_finish.duration);
-        routineTimer.reset();
-        }
-    
-    key_resp_instr_finish.stop();
-    // the Routine "begin" was not non-slip safe, so reset the non-slip timer
     routineTimer.reset();
     
     // Routines running outside a loop should always advance the datafile row

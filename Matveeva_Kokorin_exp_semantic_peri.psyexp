@@ -108,7 +108,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="В этом эксперименте Вам предстоит прочитать несколько коротких отрывков текста и ответить на вопросы по ним. После появления отрывка текста на экране Вам будет дано 1,5 минуты, чтобы ознакомиться с ним. &amp;#10;&amp;#10;Внимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем Вам необходимо будет ответить на пять вопросов по тексту. Если Вы не помните ответа на вопрос или время закончилось до того, как Вы дочитали отрывок, отмечайте наиболее вероятным вариантом. Эксперимент будет состоять из 16 проб, в каждой из которых будет отрывок текста и вопросы к нему.&amp;#10;&amp;#10;Во время эксперимента будет происходить фиксация направления взгляда, пожалуйста, постарайтесь не двигаться во время проб (движения головой, касания руками лица, покачивание ног, зевание). Между пробами у Вас будет возможность сделать короткий перерыв, если необходимо, а перед чтением каждого отрывка будет проводиться короткая калибровка.&amp;#10;&amp;#10;Эксперимент займет приблизительно 20 минут. Вы можете прекратить участие в любой момент без объяснения и любых негативных последствий. &amp;#10;&amp;#10;Перед началом основного эксперимента мы проведем одну тренировочную пробу.&amp;#10;&amp;#10;Если готовы продоолжить нажмите пробел&amp;#10;" valType="str" updates="constant" name="text"/>
+        <Param val="В этом эксперименте Вам предстоит прочитать несколько коротких отрывков текста и ответить на вопросы по ним. После появления отрывка текста на экране Вам будет дано 1,5 минуты, чтобы ознакомиться с ним. &amp;#10;&amp;#10;Внимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем Вам необходимо будет ответить на пять вопросов по тексту. Если Вы не помните ответа на вопрос или время закончилось до того, как Вы дочитали отрывок, отмечайте наиболее вероятным вариантом. Эксперимент будет состоять из 16 проб, в каждой из которых будет отрывок текста и вопросы к нему.&amp;#10;&amp;#10;Во время эксперимента будет происходить фиксация направления взгляда, пожалуйста, постарайтесь не двигаться во время проб (движения головой, касания руками лица, покачивание ног, зевание). &amp;#10;&amp;#10;Эксперимент займет приблизительно 20 минут. Вы можете прекратить участие в любой момент без объяснения и любых негативных последствий. &amp;#10;&amp;#10;Перед началом основного эксперимента мы проведем одну тренировочную пробу.&amp;#10;&amp;#10;Если готовы продоолжить нажмите пробел&amp;#10;" valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -503,7 +503,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Сейчас мы проведем калибровку во время и после которой старайтесь не двигать головой, ногами, не касаться руками лица. Между пробами у вас будет возможность поменять положение тела&amp;#10;&amp;#10;Постарайтесь зафиксировать положение головы, чтобы она вмещалась в фигуру, пока она не станет зеленой. На следующем этапе эксперимента камера пропадет, если она появилась, значит вам нужно поправить положение головы. &amp;#10;В разных частях экрана будет появляться квадрат, вам необходимо кликать по кним мышью&amp;#10;&amp;#10;Если готовы начать, нажмите пробел" valType="str" updates="constant" name="text"/>
+        <Param val="Сейчас мы проведем калибровку во время и после которой старайтесь не двигать головой, ногами, не касаться руками лица&amp;#10;&amp;#10;Постарайтесь зафиксировать положение головы, чтобы она вмещалась в квадрат, пока он не загорится зеленым. На следующем этапе эксперимента камера пропадет, если она появилась, значит вам нужно поправить положение головы. &amp;#10;В разных частях экрана будет появляться белый квадрат, вам необходимо кликать по нему мышью&amp;#10;&amp;#10;Если готовы начать, нажмите пробел" valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -584,7 +584,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Сейчас мы проведем одну тренировочную пробу&amp;#10;&amp;#10;Вам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. &amp;#10;Внимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем необходимо будет ответить на пять вопросов по тексту, нажав на клавиатуре выбранную цифру ответа.&amp;#10;&amp;#10;Пожалуйста, постарайтесь не двигаться во время чтения текста (движения головой, касания руками лица, покачивание ног, зевание)&amp;#10;&amp;#10;После тренировки до начала основного эксперимента у вас будет возможность задать вопросы экспериментатору&amp;#10;&amp;#10;Если готовы продоолжить нажмите пробел&amp;#10;" valType="str" updates="constant" name="text"/>
+        <Param val="Сейчас мы проведем одну тренировочную пробу&amp;#10;&amp;#10;Вам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. &amp;#10;Внимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования. На нем необходимо будет ответить на пять вопросов по тексту, нажав на клавиатуре выбранную цифру ответа.&amp;#10;&amp;#10;Пожалуйста, постарайтесь не двигаться во время чтения текста (движения головой, касания руками лица, покачивание ног, зевание)&amp;#10;&amp;#10;После тренировки до начала основного эксперимента у вас будет возможность поменять положение тела и задать вопросы экспериментатору&amp;#10;&amp;#10;Если готовы продоолжить нажмите пробел&amp;#10;" valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -712,7 +712,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Вы приступаете к основному этапу эксперимента&amp;#10;&amp;#10;Сейчас у вас есть возможность задать вопросы по эксперименту&amp;#10;&amp;#10;После этого мы проведем калибровку, в которой вам необходимо будет следить глазами за точкой на экране. После калибровки во время чтения отрывков текста старайтесь не двигать головой. Калибровка будет повторяться перед началом каждого отрывка для чтения.&amp;#10;&amp;#10;Вам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. &amp;#10;Внимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования.&amp;#10;После чтения отрывка текста вам необходимо будет ответить на вопросы по нему, выбрав на клавиатуре нужную цифру ответа.&amp;#10;Всего будет 16 проб.&amp;#10;&amp;#10;Если готовы начать основной этап - нажмите пробел" valType="str" updates="constant" name="text"/>
+        <Param val="Вы приступаете к основному этапу эксперимента&amp;#10;&amp;#10;Сейчас у вас есть возможность задать вопросы по эксперименту&amp;#10;&amp;#10;После этого мы проведем калибровку, в которой вам необходимо будет следить глазами за точкой на экране. После калибровки во время чтения отрывков текста старайтесь не двигать головой. &amp;#10;&amp;#10;Вам будет дано 1,5 минуты, чтобы ознакомиться с отрывком текста. &amp;#10;Внимательно прочитайте текст, когда закончите, нажмите пробел, чтобы перейти к этапу тестирования.&amp;#10;После чтения отрывка текста вам необходимо будет ответить на вопросы по нему, выбрав на клавиатуре нужную цифру ответа.&amp;#10;Всего будет 16 проб.&amp;#10;&amp;#10;Если готовы начать основной этап - нажмите пробел" valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -776,7 +776,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="Если необходимо, можете коротко отдохнуть, поменять положение головы&amp;#10;&amp;#10;Если готовы приступить к калибровке, нажмите пробел" valType="str" updates="constant" name="text"/>
+        <Param val="Если необходимо, можете коротко отдохнуть, однако старайтесь не менять положение головы" valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -1270,7 +1270,7 @@
         <Param val="duration (s)" valType="str" updates="None" name="stopType"/>
         <Param val="" valType="code" updates="constant" name="stopVal"/>
         <Param val="True" valType="bool" updates="None" name="syncScreenRefresh"/>
-        <Param val="На экране будут появляться демять точек. &amp;#10;Вам необходимо будет просто смотреть на центр каждой из них, пока она не пропадет.&amp;#10;На этом этапе не нужно будет никуда нажимать, старайтесь не двигать головой.&amp;#10;&amp;#10;Чтобы начать, нажмите пробел&amp;#10;" valType="str" updates="constant" name="text"/>
+        <Param val="На экране будут появляться девять точек. &amp;#10;Вам необходимо будет просто смотреть на центр каждой из них, пока она не пропадет.&amp;#10;На этом этапе не нужно будет никуда нажимать, старайтесь не двигать головой.&amp;#10;&amp;#10;Чтобы начать, нажмите пробел&amp;#10;" valType="str" updates="constant" name="text"/>
         <Param val="from exp settings" valType="str" updates="None" name="units"/>
         <Param val="" valType="code" updates="None" name="validator"/>
         <Param val="" valType="num" updates="constant" name="wrapWidth"/>
@@ -1415,8 +1415,8 @@
     </EyetrackerCalibrationRoutine>
   </Routines>
   <Flow>
-    <Routine name="train_instr"/>
     <Routine name="begin"/>
+    <Routine name="train_instr"/>
     <LoopInitiator loopType="TrialHandler" name="calibration_trials">
       <Param name="Selected rows" updates="None" val="" valType="str"/>
       <Param name="conditions" updates="None" val="[{'calibration_x': -0.45, 'calibration_y': -0.45}, {'calibration_x': -0.15, 'calibration_y': -0.45}, {'calibration_x': 0.15, 'calibration_y': -0.45}, {'calibration_x': 0.45, 'calibration_y': -0.45}, {'calibration_x': -0.45, 'calibration_y': -0.15}, {'calibration_x': -0.15, 'calibration_y': -0.15}, {'calibration_x': 0.15, 'calibration_y': -0.15}, {'calibration_x': 0.45, 'calibration_y': -0.15}, {'calibration_x': -0.45, 'calibration_y': 0.15}, {'calibration_x': -0.15, 'calibration_y': 0.15}, {'calibration_x': 0.15, 'calibration_y': 0.15}, {'calibration_x': 0.45, 'calibration_y': 0.15}, {'calibration_x': -0.45, 'calibration_y': 0.45}, {'calibration_x': -0.15, 'calibration_y': 0.45}, {'calibration_x': 0.15, 'calibration_y': 0.45}, {'calibration_x': 0.45, 'calibration_y': 0.45}, {'calibration_x': -0.45, 'calibration_y': -0.45}, {'calibration_x': 0.45, 'calibration_y': -0.45}, {'calibration_x': 0.45, 'calibration_y': 0.45}, {'calibration_x': -0.45, 'calibration_y': 0.45}]" valType="str"/>
